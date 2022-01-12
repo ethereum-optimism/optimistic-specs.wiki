@@ -1,3 +1,3 @@
-# Glossary
+# Squash fork
 
-Squash fork.
+Squash fork
