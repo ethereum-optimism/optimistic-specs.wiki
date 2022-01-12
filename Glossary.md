@@ -1,3 +1,0 @@
-# Squash fork
-
-Squash fork
