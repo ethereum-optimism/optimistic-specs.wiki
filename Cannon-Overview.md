@@ -31,7 +31,7 @@ In MIPS mode:
 
 - The input hash is read from the `0x30000000` EVM contract address, where it
   needs to have been put beforehand (e.g. by the `Challenge.sol` contract, or by
-  one of the various `RunXXX` methods in `mipsevm` (see later).
+  one of the various `RunXXX` methods in `mipsevm` (see later)).
 - Account values, storage values and contract code are read using preimage
   oracle.
 - The preimage oracle uses pre-supplied preimages. See details in the `mipsevm`
@@ -70,7 +70,7 @@ between upstream geth and minigeth.
     - `embedded_mips` implements the oracle for MIPS mode.
     - All other files implement the oracle for prefetch mode.
 
-- Prefetch caching: Besides the preimages in a Go map during a single minigeth
+- Prefetch caching: Besides caching the preimages in a Go map during a single minigeth
   prefetch run, the result of node queries are also cached on disk in
   `/tmp/cannon/json_<json_hash>`, where `json_hash` is the hash of the JSON-RPC
   query. This speeds up subsequent runs for the same block.
