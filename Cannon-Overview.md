@@ -148,3 +148,20 @@ The *chain* configuration is the one we care about (it's how the single-step
 execution will be run). However, it's also pretty slow, it's useful to have the
 two other configurations as alternative trade-offs between speed and closeness
 to production environment.
+
+## Challenge Game
+
+The last step of the challenge game is a single-step (i.e. single MIPS instruction) execution, performed in the style of the *chain* mipsevm configuration.
+
+To run, this single step needs to access the MIPS memory: it will need to access the MIPS code to read the instruction, then some registers and/or memory locations to execute it. If reading from the `0x31000000-0x32000000` memory, we'll also need to access chain preimages.
+
+In order to enter the single-step execution phase, both players need to have reached agreement on the root of a Merkle trie mapping the whole MIPs memory. The MIPS memory is read out from this trie using the `MIPSMemory.sol` contract (which has a single on-chain deployment).
+
+This Merkle trie read works in the regular way, assuming a backing `hash -> preimage` database: the trie is traversed node by node along a path determined by the bytes in the key (in this case, the MIPS memory address). Each node in the trie is a hash whose childen can be obtained by retrieving the preimage of the node hash.
+
+For this to work during the single step execution, the `hash -> preimage` mappings necessary for the trie traversal need to have been supplied in advance. This is done via the `MIPSMemory.AddTrieNode(data)` function, where the data supplied is the preimage (from which the hash is recomputed).
+
+Similarly, chain preimages must have been supplied if required, via the `MIPSMemory.AddPreimage(data, offset)` function. The reason why these are handled by different function (despite both being simple `hash -> preimage` mappings) is that for the chain preimages, it's only necessary to store the 4 bytes starting at the specified `offset` (as a MIPS instruction can only ever ever touch this much data at a time). On the other hand, the MIPS trie node preimages are needed in full to perform the trie traversal. Separating both cases enables storage savings.
+
+NOTE: This could be changed if we replace the Merkle trie with a simpler tree-hash structure.
+We strongly feel we should do this, as the Merkle trie logic is complex and brittle. It is easily feasible because every leaf in the MIPS memory is a fixed size (4 bytes) memory slot.
