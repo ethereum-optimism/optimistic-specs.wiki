@@ -40,14 +40,16 @@ In MIPS mode:
 In prefetch mode:
 
 - Minigeth connects to another geth node (URL in env variable `NODE`, defaulting to Infura).
+- Minigeth will store the "prefetched" data (details below) in a root directory.
+    - Typically, this is going to be `/tmp/cannon/<chainID>_<blockHash>`
+    - But it is configurable, and doesn't need to be per-chain or per-block.
+    - Going forward, we'll refer to this directory as `<root>`.
 - A block number is supplied on the command line.
 - The input hash is computed from data fetched from the node, for the supplied
-  block number, and stored in `/tmp/cannon/<chainID>_<blockHash>/input`.
+  block number, and stored in `<root>/input`.
 - The preimage oracle queries the node for the preimages, and saves the preimage
-  in the `/tmp/cannon/<chainID>_<blockHash>/<hash>` file.
-    - This will be the source we use for the pre-supplied preimages in MIPS
-      mode.
-    - The path is configurable, it's also possible not to searate hashes per block.
+  in the `<root>/<hash>` file.
+- The output hash is stored in `<root>/output`.
 
 You can consult [this issue][minigeth-diff] to get a better sense of the diff
 between upstream geth and minigeth.
@@ -125,7 +127,7 @@ The `mipsevm` program runs in one of three configuration:
 - **unicorn**
     - This configuration runs the MIPS directly on Unicorn, not on the EVM.
     - It hooks Unicorn so that upon a the `os.Getpid()`, we read the preimage
-      from disk (`/tmp/cannon/<chainID>_<blockHash>/<hash>` — these are generated when running
+      from disk (`<root>/<hash>` — these are generated when running
       minigeth in prefetch mode).
 - **chain**
     - This configuration runs the Solidity MIPS interpreter (`MIPS.sol`) on the EVM.
