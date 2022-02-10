@@ -36,6 +36,7 @@ In MIPS mode:
   oracle.
 - The preimage oracle uses pre-supplied preimages. See details in the `mipsevm`
   section below.
+- The output hash is written at the `0x30000800` MIPS memory address.
 
 In prefetch mode:
 
