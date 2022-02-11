@@ -29,7 +29,7 @@ Minigeth can be run in two modes: **MIPS** or **prefetch** (aka x64 or PC).
 
 In MIPS mode:
 
-- The input hash is read from the `0x30000000` EVM contract address, where it
+- The input hash is read from the `0x30000000` MIPS memory, where it
   needs to have been put beforehand (e.g. by the `Challenge.sol` contract, or by
   one of the various `RunXXX` methods in `mipsevm` (see later)).
 - Account values, storage values and contract code are read using preimage
