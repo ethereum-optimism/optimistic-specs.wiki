@@ -2,6 +2,7 @@
 
 - [Cannon Overview](Cannon-Overview)
 - [Priorities](Priorities)
+- [Speeding Up Geth](Speeding-Up-Geth)
 
 # Insights
 
