@@ -26,8 +26,33 @@ Let's examine those in turn.
 
 ## Improving the Database
 
-TODO
+The biggest thing in speeding up geth is to speed up the database. 
+
+1. Refactor geth to use a pure hash → preimage interface to the database.
+    - It mostly works like this today, but not entirely, which is a limiting factor.
+    - Such a refactor will also make it easy to implement beam sync in Geth.
+         - This might be George's EthDenver hackaton project.
+         - Beam sync allows a geth node to pull trie nodes on-demand from p2p in order to validate new block while sync is ongoing. This also makes it possible to sync "backwards" (from most recent block to oldest) though that is not mandatory.
+              - It also enables light clients that don't store the state at all.
+              - Beam sync is orthogonal to Snap sync, which allows syncing from a state snapshot.
+         - Beam sync has been mostly rejected on L1 because it would cause too much strain on the p2p network.
+         - On L2, beam sync would be useful to add additional L2 nodes without imposing the full disk requirements.
+              - Having full nodes as beam sync data providers is a way to incentivize having more nodes validating L2.
+              - If required, we can require the clients to store/cache the contracts (since they are the largest preimages, and don't take up a majority of the blockspace).
+2. Add a peformant and scalable caching layer, or switch to a database that has one built-in.
+    - George's improvement in sync speed mostly from increasing the cache size.
+    - To avoid latency, it's preferable to have the caching layer in-process.
+    - The database could be on its own machine and shared between multiple geth processes (each with their own cache).
+    - One of the big advantage of the caching layer is removing the need to wait after enacting a write.
+         - Another background thread can be in charge of periodially flushing things to the database.
+3. Change the backed to something more performant than LevelDB
+    - It would also be good to be able to prune the database "online" (i.e. while the node is running).
+         - norswap: I think geth has been building towards something like this, but not sure where it's at, and how compatible it is with a pure hash → preimage interface.
 
 ## Optimizing Geth's CPU usage
 
-TODO
+The EVM implementation in Geth is a fairly naive interpreter. It could be sped considerably by using JIT compilation techniques.
+
+In particular, a minimal but highly impactful change would be to maintain a counter for each contract, and compile it from EVM bytecode to machine code when hitting a certain threshold.
+
+Further (finer-grained) JIT compilation techniques can be applied, but they're significantly more complex and would bring a smaller speedup than compiling contracts.
