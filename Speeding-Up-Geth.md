@@ -51,8 +51,28 @@ The biggest thing in speeding up geth is to speed up the database.
 
 ## Optimizing Geth's CPU usage
 
+### JIT
+
 The EVM implementation in Geth is a fairly naive interpreter. It could be sped considerably by using JIT compilation techniques.
 
 In particular, a minimal but highly impactful change would be to maintain a counter for each contract, and compile it from EVM bytecode to machine code when hitting a certain threshold.
 
 Further (finer-grained) JIT compilation techniques can be applied, but they're significantly more complex and would bring a smaller speedup than compiling contracts.
+
+A common objection is that gas metering implies a large overhead on the execution. While this is not untrue, George wasn't very worried about that (& I think he was right): it's just about adding an ADD instruciton to a hot variable (or even better, dedicated register) after every instruction.
+
+### Parallelization
+
+(norswap: This section has a little bit less of George's thinking and a bit more of my own thinking, though it is something we discussed and pretty much agreed on.)
+
+Parallelizing the EVM is notoriously tricky, though very little has actually been attempted.
+
+A "simple" way to do parallelization is to "optimistically" execute transactions over multiple threads, and have a main thread responsible for merging pre-executed transactions into the block one at a time if there is no state conflict.
+
+- Each optimistic execution would have its own caching layer on top of the main cache.
+    - If we use our pure [hash → preimage] database, this layer can even be written down to the main cache (since hashes won't conflict), though this might be wasteful.
+- This can get a bit messy if MEV extraction is involved and multiple ordering must be tried.
+- Assuming the ordering of transaction is fixed, if a transaction's state conflicts with the state of the block so far (reading an already written variable), the transaction need to be re-run by the main thread
+- ... but because the variables read where pulled up in the upper cache through the main cache, many values read might still be in the cache.
+   - This doesn't improve CPU performance, but maximizes CPU utilization by minimizing the the time where the CPU is stalled waiting for I/O.
+   - In fact, **even if we don't implement state merging logic, just running executions in parallel to warm up the cache might be worth it.**
