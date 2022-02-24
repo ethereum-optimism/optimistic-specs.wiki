@@ -1,6 +1,8 @@
 (Work in progress)
 
-# Cannon Overview
+For a shorter & sweeter overview, see [Cannon High-Level Overview](Cannon-High-Level-Overview)
+
+---
 
 ## minigeth
 
