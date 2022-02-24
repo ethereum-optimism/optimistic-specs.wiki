@@ -1,6 +1,5 @@
 # General
 
-- [Cannon Overview](Cannon-Overview)
 - [Priorities](Priorities)
 - [Speeding Up Geth](Speeding-Up-Geth)
 
@@ -8,3 +7,8 @@
 
 - [State Proposal](https://github.com/ethereum-optimism/optimistic-specs/wiki/State-Proposal)
 - [Update Mechanisms](https://github.com/ethereum-optimism/optimistic-specs/wiki/Update-Mechanisms)
+
+# Cannon
+
+- [Cannon High-Level Overview](Cannon-High-Level-Overview)
+- [Cannon Overview](Cannon-Overview)
