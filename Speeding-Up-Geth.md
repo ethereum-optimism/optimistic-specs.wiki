@@ -2,6 +2,16 @@ Below are notes that mostly transcribe George Hotz' ideas on how to make Geth 10
 
 George would actually claim he can make Geth 100x faster, but 10x of that is requiring faster hardware and larger disks to increase the gas limit.
 
+## Some Figures
+
+Approximate figure at the time of writing (February 2022):
+
+- The full Ethereum state takes ~40GB.
+    - This only stores the key-value pairs, and not the intermediate state trie nodes.
+    - Storing the whole trie including the intermediate nodes takes this figure to ~150GB.
+    - These two figures assume a fully pruned state!
+- Storing all the full blocks in the chain takes ~150GB.
+
 ## Blazing Fast Sync
 
 An anecdote from George is that he recently a full archive node sync. It took him ~2 days with Geth, and ~4 days. This is (a) incredibly fast and (b) the opposite of the commonly expected results. He also noted that during the sync, it was often the case that the process was CPU-bound instead of IO-bound (i.e. Geth's main process at 100% CPU utilization).
