@@ -29,9 +29,13 @@ The second step is as easy as running the single instruction through our on-chai
 1. The MIPS memory. Since we have a commitment to it, we can simply provide the required bytes in advance and prove them against the commitment.
 2. The EVM state. This is where the preimage oracle comes into play.
 
-Normally geth reads from the EVM state via an on-disk key-value database. The keys are mostly hashes (Merkle tree nodes), but not exlcusively. minigeth replaces the database with the preimage oracle and converts everything to preimage requests.
+The preimage oracle is a simple component that accepts a [hash] and returns its [preimage]. The preimage Oracle is part of minigeth, and so must be able to run off-chain, but also on-chain (i.e. the single instruction must be able to read memory retrieved from the preimage Oracle \*).
 
-The preimage oracle is a simple component that accepts a [hash] and returns its [preimage]. The MIPS interpreter is aware of the preimage oracle, and returns preimages supplied in advance when it is queried.
+\* If you want more details, see [here][mipsevm-details], but it suffices to say that the only thing that must be handled on-chain is reading the preimage from a specific address, given that the hash is written at another specific address. This is handled in our on-chain MIPS interpreter implementation.
+
+[mipsevm-details]: https://github.com/ethereum-optimism/optimistic-specs/wiki/Cannon-Overview#mipsevm
+
+Normally geth reads from the EVM state via an on-disk key-value database. The keys are mostly hashes (Merkle tree nodes), but not exlcusively. minigeth replaces the database with the preimage oracle and converts everything to preimage requests.
 
 [hash]: https://en.wikipedia.org/wiki/Hash_function
 [preimage]: https://en.wikipedia.org/wiki/Preimage_attack
