@@ -15,7 +15,7 @@ Instead we decompose the problem into two steps, by leveraging minigeth, a minim
 [MIPS]: https://en.wikipedia.org/wiki/MIPS_architecture
 [RISC]: https://en.wikipedia.org/wiki/Reduced_instruction_set_computer
 
-1. Find a single MIPS instruction such that the challenger and the defender (i.e. the sequencer) agree on the memory (RAM) of the minigeth program before that step, but disagree on the memory after that step.
+1. Find a single MIPS instruction such that the challenger and the defender (i.e. the sequencer) agree on the memory (RAM & registries) of the minigeth program before that step, but disagree on the memory after that step.
 2. Run that **single** instruction on the L1 chain. minigeth is compiled to MIPS because it's easy to write a simple on-chain MIPS interpreter (only [400 lines]!).
 
 [400 lines]: https://github.com/ethereum-optimism/cannon/blob/1eb62eecbbf116f9f52721ee48252749a758c087/contracts/MIPS.sol
