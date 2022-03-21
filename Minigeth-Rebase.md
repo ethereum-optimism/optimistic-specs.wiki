@@ -1,3 +1,9 @@
+## Table of Contents
+
+- [Context & Overview](#context--overview)
+- [Minigeth Rebasing Guidance & Tricks](#minigeth-rebasing-guidance--tricks)
+- [Minigeth Branches](#minigeth-branches)
+
 ## Context & Overview
 
 Minigeth, as delivered by geohot, is a modified subset of upstream go-ethereum (aka geth), which will be compiled to MIPS to fit the needs of Cannon (cf. [high-level overview](Cannon-High-Level-Overview). Minigeth was included in the Cannon repository itself.
@@ -43,7 +49,7 @@ git push
 
 Note that all names in this example are symbolic, actual names used for branches etc will differ.
 
-## Minigeth Rebasing Guidance / Tricks
+## Minigeth Rebasing Guidance & Tricks
 
 The "L1 minigeth diff" (i.e. the changes between L1 minigeth and upstream geth) has been structured as a series of commits targetting specific directories.
 
@@ -87,3 +93,41 @@ Here are two useful commands to be used when performing such a rebase and encoun
   This selects changed files that are not simple deletions (since the biggest chunk of changes will be unconflicted deletions).
 - `git rm $(git status -s | grep -v "^D  " | grep "^UD " | cut -c 4-)`  
   This command instructs git to resolve all "UD" conflicts (file we delete but was changed in upstream geth) by deleting the conflicted file.
+
+## Minigeth Branches
+
+We've set up a couple branches in the minigeth repo, which mostly act as dynamic bookmarks to track and compare various things.
+
+- [l2minigeth](https://github.com/ethereum-optimism/minigeth/tree/l2minigeth)  
+  The default branch, meant to track the current minigeth implementation for L2 and to be referred to by a submodule in the [Cannon repo](https://github.com/ethereum-optimism/cannon).
+- [l1minigeth](https://github.com/ethereum-optimism/minigeth/tree/l1minigeth)  
+  The original minigeth implementation as delivered by geohot, for L1 fault proofs. This is not meant to change.
+- [l1minigeth-base](https://github.com/ethereum-optimism/minigeth/tree/l1minigeth-base)  
+  The v1.10.8 geth release, on which the original minigeth implementation is based. Not meant to change.
+- [l2geth-head](https://github.com/ethereum-optimism/minigeth/tree/l2geth-head)  
+  Meant to track the upstream default branch of the [L2 execution engine](github.com/ethereum-optimism/reference-optimistic-geth).
+  This should however always point to the commit that `l2minigeth` is rebased on top of.
+- [l2geth-base](https://github.com/ethereum-optimism/minigeth/tree/l2geth-base)  
+  Meant to track the upstream (L1) geth commit that `l2geth-head` builds on.
+- [l1geth-head](https://github.com/ethereum-optimism/minigeth/tree/l1geth-head)  
+  Meant to the track the [upstream L1 geth default branch](https://github.com/ethereum/go-ethereum/). This is probably the least useful branch, since L2 minigeth builds on the L2 execution engine and not the L1 upstream directly.
+
+Note that a lot of these branches are *meant* to track some upstream, but they require manual intervention to update.
+
+In particular, since we want to maintain `l2minigeth` as a rebase on top of `l2geth-head`, it might be frequent that the upstream L2 execution engine has been updated, but these two branches haven't been yet.
+
+If we reprise our diagram from above:
+
+```
+minigeth  ==[changes on top of]==>  L2 execution engine  ==[changes on top of]==>  L1 geth
+branch: l2minigeth                  branch: l2geth-head                            branch: l2geth-base
+```
+
+Additionally, here are some useful diffs:
+
+- [`l2geth-head` ← `l2minigeth`](https://github.com/ethereum-optimism/minigeth/compare/l2geth-head...l2minigeth)  
+  "The" diff, which shows the changes minigeth makes to the L2 execution engine.
+- [`l1minigeth-base` ← `l1minigeth`](https://github.com/ethereum-optimism/minigeth/compare/l1minigeth-base...l1minigeth)  
+  The original L1 minigeth diff.
+- [`l2geth-base` ← `l1geth-head`](https://github.com/ethereum-optimism/minigeth/compare/l2geth-base...l1geth-head)
+  Shows the changes to upstream L1 geth since the L2 execution engine was last rebased on top of it (assuming the branches are up to date)!
