@@ -129,5 +129,7 @@ Additionally, here are some useful diffs:
   "The" diff, which shows the changes minigeth makes to the L2 execution engine.
 - [`l1minigeth-base` ← `l1minigeth`](https://github.com/ethereum-optimism/minigeth/compare/l1minigeth-base...l1minigeth)  
   The original L1 minigeth diff.
-- [`l2geth-base` ← `l1geth-head`](https://github.com/ethereum-optimism/minigeth/compare/l2geth-base...l1geth-head)
+- [`l1minigeth-base` ← `l2geth-base`](https://github.com/ethereum-optimism/minigeth/compare/l1minigeth-base...l2geth-base)  
+  Shows the changes to L1 geth in between it being forked for L1 minigeth and the current base for L2 minigeth.
+- [`l2geth-base` ← `l1geth-head`](https://github.com/ethereum-optimism/minigeth/compare/l2geth-base...l1geth-head)  
   Shows the changes to upstream L1 geth since the L2 execution engine was last rebased on top of it (assuming the branches are up to date)!
