@@ -1,3 +1,7 @@
+---
+## This page now lives [on the Cannon wiki](https://github.com/ethereum-optimism/cannon/wiki/Cannon-High-Level-Overview)
+---
+
 This is a high-level overview of Cannon, originally written in support of the Cannon introductory article.
 
 For a deeper dive of the nitty gritty of Cannon, see [Cannon Overview](Cannon-Overview)
