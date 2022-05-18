@@ -1,3 +1,7 @@
+---
+## This page now lives [on the Cannon wiki](https://github.com/ethereum-optimism/cannon/wiki/Cannon-Performance-Notes)
+---
+
 These are some notes taken from conversations with geohot about where Cannon's time is spent.
 
 - Go runtime initialize: about 11M instructions. These could be folded into `golden.json` to exclude them from the trace (i.e. take the initial memory snapshot *after* initialization of the Go runtime)
