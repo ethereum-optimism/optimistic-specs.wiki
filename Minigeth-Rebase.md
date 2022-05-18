@@ -1,3 +1,7 @@
+---
+## This page now lives [on the Cannon wiki](https://github.com/ethereum-optimism/cannon/wiki/Minigeth-Rebase)
+---
+
 ## Table of Contents
 
 - [Context & Overview](#context--overview)
