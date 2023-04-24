@@ -2,6 +2,8 @@
 ## This page now lives [on the Cannon wiki](https://github.com/ethereum-optimism/cannon/wiki/Cannon-Overview)
 ---
 
+**Note: this describes Cannon `v0.2`. Cannon `v0.3` is in active development and introduces breaking changes.**
+
 For a shorter & sweeter overview, see [Cannon High-Level Overview](Cannon-High-Level-Overview)
 
 ---
